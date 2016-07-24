@@ -48,9 +48,8 @@ _warn "Found index" unless $prev[1] == 93;
 print "Missing laws: ", (compact (grep !$seen[$_], 1 .. 93)), "\n";
 
 sub check {
-        my($list) = @_;
-        _warn "Odd '$list'"
-                unless $list =~ /^(\d+)(\.(\d+))*\z/;
+    my($list) = @_;
+    if ( $list =~ /^(\d+)(\.(\d+))*\z/ ) {
         
         my @list = split /\./, $list;
 
@@ -71,6 +70,38 @@ sub check {
                 _warn "Wrong $list"
         }
         @prev = @list if @list > 2;
+    }
+    else {
+        _warn "Odd '$list'";
+        if ( $list =~ /^(\d+)(\.(\d+))*\.[A-Z]\z/ ) {
+        
+            my @list = split /\./, $list;
+
+            my @next = @prev;
+            if( @list > @prev ) {
+                _warn "Long $list" if @list > @prev + 1;
+                if( @next ) { push @next, 1 } else { @next = (0) }
+            }
+            else {
+                splice @next, scalar @list;
+                if ( $next[-1] =~ /\d/ ) { 
+		    $next[-1] = 'A'; 
+		} 
+		else { 
+		    $next[-1]++; 		# magic string increment
+		}	
+            }
+            if( (join '.', @list) eq (join '.', @next) ) {
+        	@prev = @list;
+		print "$list\n";
+            }
+            else {
+                _warn "Wrong $list"
+            }
+            @prev = @list if @list > 2;
+	}
+    }
+	
 }
 
 sub _warn {
