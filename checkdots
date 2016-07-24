@@ -1,0 +1,22 @@
+use strict;
+
+@ARGV = map glob, @ARGV;
+
+while( <> ) { 
+    for my $dot (/\d+(?:\.\d+){2,}/g) {
+	my @d = split /\./, $dot;
+	die $dot if @d < 3;
+	print "\n****\t$dot\n$_" if @d > 4 or
+	    $d[0] == 0 or 
+	    $d[0] > 8 or
+	    ($d[0] < 8 and ($d[1] == 0 or $d[1] > 9)) or
+	    ($d[0] == 8 and $d[1] > 93) or
+	    $d[2] == 0 or
+	    $d[2] > 13 or
+	    (@d == 4 and ($d[3] == 0 or $d[3] > 11));
+    }
+}	
+		
+	
+	
+	

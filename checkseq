@@ -1,0 +1,101 @@
+use strict;
+
+@ARGV = map glob, @ARGV;
+
+while( <> ) { last if /^INDEX\s+\d+\s*\z/ }
+defined or die;
+
+my $laws;
+my @seen;
+my @prev;
+
+$SIG{__WARN__} = sub { die $_[0], $_ };
+
+sub _warn;
+sub check;
+sub compact;
+
+while( <> ) {
+        last if /^INDEX\s*\z/;
+       	if( /^((\d+)(\.[A-Z\d]+)*)\s+([A-Z\x91].*\S)\s*\z/ ) {
+	    	my($number, $first, $heading) = ($1, $2, $4);
+	    	next if /^\d+(\.\d+)?\s+(IMP|MP|VP)s?\b/ or
+			(/^\d+(\s+\S+){9,}/);
+		check $number;
+		next if 1 < @prev;
+# die "[@prev]\n$_" if $heading eq 'Introduction';
+		if( $heading eq 'Laws' ) {
+		   	$laws = $number;
+			push @prev, 0;
+		}
+		elsif( defined $laws ) {
+                        _warn "Laws end";
+			undef $laws;
+		}
+	}
+        elsif( /^Law\s+(\d+)\s+[A-Z]/ ) {
+                my $law = $1;
+                _warn "Found Law $law" 
+			unless defined $laws and $law > $prev[1];
+		print "Law $law\n";
+		if( defined $laws ) {
+                	@prev = ($laws, $law);
+                	$seen[$law]++;
+		}
+       }
+}
+_warn "Found index" unless $prev[1] == 93;
+print "Missing laws: ", (compact (grep !$seen[$_], 1 .. 93)), "\n";
+
+sub check {
+        my($list) = @_;
+        _warn "Odd '$list'"
+                unless $list =~ /^(\d+)(\.(\d+))*\z/;
+        
+        my @list = split /\./, $list;
+
+        my @next = @prev;
+        if( @list > @prev ) {
+                _warn "Long $list" if @list > @prev + 1;
+                if( @next ) { push @next, 1 } else { @next = (0) }
+        }
+        else {
+                splice @next, scalar @list;
+                $next[-1] += 1;
+        }
+        if( (join '.', @list) eq (join '.', @next) ) {
+        	@prev = @list;
+		print "$list\n";
+        }
+        else {
+                _warn "Wrong $list"
+        }
+        @prev = @list if @list > 2;
+}
+
+sub _warn {
+        my $list = join '.', @prev;
+        print $_[0], " after $list\n$_\n";
+}
+
+sub group {
+        my @list = ();
+        my @block = ();
+        for my $i (@_) {
+                if( @block and $i > $block[-1] + 1 ) {
+                        push @list, [@block];
+                        @block = ($i);
+                }
+                else {
+                        push @block, $i;
+                }
+        }
+        push @list, [@block] if @block;
+        return @list;
+}
+            
+sub compact {
+        return join ", ",
+                map {@$_ > 2 ? "$_->[0]-$_->[-1]" : @$_} (group @_);
+}
+

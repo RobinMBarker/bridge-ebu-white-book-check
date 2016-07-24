@@ -1,0 +1,32 @@
+use strict;
+use charnames ();
+
+my @show;
+my @seen;
+my @alias;
+
+$alias[0x85] = "Ellipsis";
+@alias[0x91 .. 0x97] = split /\n/, <<'EOCHAR';
+Open single quote
+Close single quote
+Open double quote
+Close double quote
+Bullet
+En-dash
+Em-dash
+EOCHAR
+
+while( <> ) {
+        for my $ch (/[^\x00-\x7F]/g) {
+               my $o = ord $ch;
+               $seen[$o]++;
+               $show[$o] = $_ unless $show[$o];
+
+        }
+}
+
+for my $o (0 .. $#seen) {
+        next unless $seen[$o];
+        printf "%x %s %3d %s\n", $o, (chr $o), $seen[$o],
+                ($alias[$o] or charnames::viacode($o));
+}
