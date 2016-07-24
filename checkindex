@@ -28,6 +28,7 @@ while( <> ) {
     next unless /\S/;
     if( /^\s*(\d+(,\s+\d+)*)?(see\s.*)?\s*\z/
 	or /^\s*:/ 	# hack - "Multi 2D" replaces D by \n
+	or (@item and $item[-1] =~ /\bsee\s+\z/)
     ) {
         $item[-1] =~ s/\n/$_/;
     }
