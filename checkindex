@@ -42,7 +42,7 @@ my @tag;
 my %list;
 print "\n** EXAMPLE **\n" if $show_examples;
 for my $item (@item) {
-    my $_ = $item;
+    local $_ = $item;		# replaces C<my $_>
     if( s/\.\s+(see\s+\S.*\S)\s*\z// ) { 
 	 $see{$1}++;  
     }
@@ -76,17 +76,17 @@ if( $show_sees ) {
 if( $show_commas ) {
     print "\n** COMMAS **\n";
     for my $tag (@tag) {
-        my $_ = $tag;
+        local $_ = $tag; 	# replaces C<my $_>
     	s/\bpsyches?,\s+deviations?\s+(or|and)\s+misbids?\b//;
     	print $tag, "\n" if /\s-\s/ or /\x96/ or /,/;
-    }
+      }
 } 
 
 if( $show_tags or $show_full )  {
     print "\n**  TAGS  **\n";
     for my $hash (sort grep {1 < keys %{$list{$_}}} keys %list) {
       print "\n";
-      print sort map {@$_} values $list{$hash};
+      print sort map {@$_} values %{$list{$hash}};
     }
 }
 
@@ -109,7 +109,7 @@ sub tree {
     for my $i (0 .. $#index - 1) {
 	print $level, $item[$index[$i]] if $show_tree;
 
-	my $_ = $item[$index[$i]];
+      	local $_ = $item[$index[$i]];		# replaces C<my $_>
 	s/s?\s*\z//; 	 
 	if( $seen_tags{+lc}++ ) { 
 	    push @{$branch->{clashes}}, $_;
