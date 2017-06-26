@@ -92,7 +92,7 @@ if( $show_tags or $show_full )  {
 }
 
 print "\n**  TREE  **\n" if $show_tree;
-use Longest::String ();
+require Longest::String;
 my $clashes;
 tree("", 0, $#tag, \my %branch);
 
