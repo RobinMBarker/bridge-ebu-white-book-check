@@ -1,7 +1,6 @@
 use strict;
 use charnames ();
 
-my @show;
 my @seen;
 my @alias;
 
@@ -20,8 +19,6 @@ while( <> ) {
         for my $ch (/[^\x00-\x7F]/g) {
                my $o = ord $ch;
                $seen[$o]++;
-               $show[$o] = $_ unless $show[$o];
-
         }
 }
 
