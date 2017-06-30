@@ -1,5 +1,6 @@
 use strict;
 use charnames ();
+use Encode;
 
 my @seen;
 my @alias;
@@ -24,6 +25,8 @@ while( <> ) {
 
 for my $o (0 .. $#seen) {
         next unless $seen[$o];
-        printf "%x %s %3d %s\n", $o, (chr $o), $seen[$o],
+        printf "%x %s %3d %s\n", $o, 
+		encode('cp850', chr $o), 
+		$seen[$o],
                 ($alias[$o] or charnames::viacode($o));
 }
