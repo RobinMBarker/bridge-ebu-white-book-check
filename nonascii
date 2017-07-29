@@ -7,6 +7,8 @@ use Encode;
 my $pdf_text = 'Windows-1252';	# encoding of PDF 'Save as' Text
 my $terminal = 'cp-850';	# character set of DOS shell / PowerShell
 
+# cp-850 does not encode the character points 0x80-0x9f from Windows-1252
+#
 my @seen;
 
 while( <> ) {
