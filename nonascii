@@ -2,19 +2,23 @@ use strict;
 use charnames ();
 use Encode;
 
+my $pdftext = 'Windows-1252';
+my $terminal = 'cp-850';
+
 my @seen;
 
 while( <> ) {
-        for my $ch (decode( 'Windows-1252', $_) =~ /[^\x00-\x7F]/g) {
-               my $o = ord $ch;
-               $seen[$o]++;
+        for my $ch (/[^\x00-\x7F]/g) {
+               $seen[ord $ch]++;
         }
 }
 
 for my $o (0 .. $#seen) {
         next unless $seen[$o];
-        printf "%x\t%s %3d %s\n", $o, 
-		encode('cp850', chr $o), 
+	my $u = decode( $pdftext, chr $o );
+        printf "%4d\t%s\t%#x\t%s\n",
 		$seen[$o],
-                charnames::viacode($o);
+		encode( $terminal, $u),
+		$o,
+                charnames::viacode(ord $u);
 }
