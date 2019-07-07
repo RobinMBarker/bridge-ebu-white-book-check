@@ -20,6 +20,7 @@ if( $show_all ) {
     $show_tree //= 1;
 }
 
+@ARGV = map glob, @ARGV;
 while( <> ) { last if /^INDEX\s*\z/ }
 
 my @item;

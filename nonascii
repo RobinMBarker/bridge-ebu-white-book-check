@@ -11,6 +11,7 @@ my $terminal = 'cp-850';	# character set of DOS shell / PowerShell
 #
 my @seen;
 
+@ARGV = map glob, @ARGV;
 while( <> ) {
         for my $ch (/[^\x00-\x7F]/g) {
                $seen[ord $ch]++;
