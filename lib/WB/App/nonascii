@@ -4,7 +4,7 @@ use Encode;
 
 # these could be command line options
 
-my $pdf_text = 'Windows-1252';	# encoding of PDF 'Save as' Text
+use open IN => ':utf8';
 my $terminal = 'cp-850';	# character set of DOS shell / PowerShell
 
 # cp-850 does not encode the character points 0x80-0x9f from Windows-1252
@@ -21,11 +21,9 @@ while( <> ) {
 for my $o (0 .. $#seen) {
         next unless $seen[$o];
 	my $u = chr $o;
-	# decode unless it was unicode all along
-	$u = decode( $pdf_text, $u ) unless $o > 0xff;
         printf "%4d\t%s\t%#x\t%s\n",
 		$seen[$o],
 		encode( $terminal, $u),
 		$o,
-                charnames::viacode(ord $u);
+                (charnames::viacode(ord $u)//'not defined');
 }
