@@ -6,6 +6,11 @@ use warnings;
 
 our $VERSION = '0.01';
 
+sub run {
+    my $cmd = shift(@ARGV);
+    do 'WB/App/'.$cmd;
+}
+
 1;
 __END__
 
