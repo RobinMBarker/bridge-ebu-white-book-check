@@ -2,4 +2,16 @@ Makefile.PL
 MANIFEST
 README
 t/WB.t
+t/Longest.t
 lib/WB.pm
+lib/WB/Longest/Array.pm
+lib/WB/Longest/Number.pm
+lib/WB/Longest/String.pm
+bin/checkacro
+bin/checkdots
+bin/checkindex
+bin/checklaws
+bin/checkseq
+bin/checkurl
+bin/nonascii
+script/WB.PL
