@@ -92,11 +92,7 @@ if( $show_tags or $show_full )  {
     }
 }
 
-unless ( -d 'Longest' ) {
-    require FindBin;
-    push @INC, do { no warnings qw(once); $FindBin::Dir};
-}
-require Longest::String;
+require WB::Longest::String;
 
 print "\n**  TREE  **\n" if $show_tree;
 my $clashes;
