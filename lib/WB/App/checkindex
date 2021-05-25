@@ -1,6 +1,9 @@
 use strict;
 use Getopt::Long qw(GetOptions);
 use charnames ();
+use WB::Longest::String ();
+
+use open ':std', ':utf8';
 
 GetOptions '-commas!', 	\my $show_commas,
 	'-example!',	\my $show_examples,
@@ -92,8 +95,6 @@ if( $show_tags or $show_full )  {
     }
 }
 
-require WB::Longest::String;
-
 print "\n**  TREE  **\n" if $show_tree;
 my $clashes;
 tree("", 0, $#tag, \my %branch);
@@ -104,7 +105,7 @@ clash("", \%branch);
 sub tree {
     my($level, $lo, $hi, $branch) = @_;
     my @index = map {$lo + $_} 
-	Longest::String->lmsi0(map {lc} @tag[$lo .. $hi]);
+	WB::Longest::String->lmsi0(map {lc} @tag[$lo .. $hi]);
     if( $lo < $index[0]) { die $item[$index[0]]; }
     push @index, $hi + 1;
 
