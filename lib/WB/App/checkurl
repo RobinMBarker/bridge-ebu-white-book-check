@@ -2,22 +2,22 @@ use strict;
 use warnings;
 
 require LWP::UserAgent;
-my $ua = LWP::UserAgent -> new();
+my $ua = LWP::UserAgent->new();
 
 for my $pdf (@ARGV) {
     open my $IN, "pdftk $pdf output - uncompress|" or die;
     my %seen;
-    while( <$IN> ) {
-        while( /\/URI \s* \( ([^()]*) \)/xg ) {
+    while (<$IN>) {
+        while (/\/URI \s* \( ([^()]*) \)/xg) {
             my $uri = $1;
             next unless $uri =~ /\A https? \:/x;
-            my $res = $ua->head( $uri );
-            if ( $res -> is_success ) {
-                warn "$pdf: $uri repeated\n\n" 
-                    if ++$seen{$uri} == 2;
+            my $res = $ua->head($uri);
+            if ( $res->is_success ) {
+                warn "$pdf: $uri repeated\n\n"
+                  if ++$seen{$uri} == 2;
             }
             else {
-                warn "$pdf: $uri\n". $res->status_line . "\n\n";
+                warn "$pdf: $uri\n" . $res->status_line . "\n\n";
             }
         }
     }

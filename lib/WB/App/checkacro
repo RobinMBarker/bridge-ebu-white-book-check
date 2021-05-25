@@ -2,33 +2,33 @@ use strict;
 
 use open ':std', ':utf8';
 
-while( <> ) { last if /^INDEX\s+\d+\s*\z/; }	# skip TOC
+while (<>) { last if /^INDEX\s+\d+\s*\z/; }    # skip TOC
 die unless defined;
 
 my %seen;
-while( <> ) {
-    for ( /[A-Z][\w&@]*[A-Z]\w*/g ) {
-	next if /^[AKQJT]+[0-9x]+\z/;
-	my $was = $_;
-	s/[^A-Za-z]*s?\z//;
-	s/_[a-z]+\z//;
-die "<$was>\n" if /s\z/;
-	$seen{+lc}{$_}++;
+while (<>) {
+    for (/[A-Z][\w&@]*[A-Z]\w*/g) {
+        next if /^[AKQJT]+[0-9x]+\z/;
+        my $was = $_;
+        s/[^A-Za-z]*s?\z//;
+        s/_[a-z]+\z//;
+        die "<$was>\n" if /s\z/;
+        $seen{ +lc }{$_}++;
     }
 }
 
-for my $key (sort keys %seen) { 
-    die "$key: @{[sort keys %{$seen{$key}}]}\n" if 1 < keys %{$seen{$key}} 
+for my $key ( sort keys %seen ) {
+    die "$key: @{[sort keys %{$seen{$key}}]}\n" if 1 < keys %{ $seen{$key} };
 }
 
 my %count;
-for my $key (sort keys %seen) {
-    for my $acro (sort keys %{$seen{$key}}) {
-	push @{$count{$seen{$key}{$acro}}}, $acro;
+for my $key ( sort keys %seen ) {
+    for my $acro ( sort keys %{ $seen{$key} } ) {
+        push @{ $count{ $seen{$key}{$acro} } }, $acro;
     }
 }
 
-for my $n (sort {$a <=> $b} keys %count) {
+for my $n ( sort { $a <=> $b } keys %count ) {
     print "$n: @{$count{$n}}\n";
 }
-	
+
