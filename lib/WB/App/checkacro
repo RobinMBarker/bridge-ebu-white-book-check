@@ -1,5 +1,7 @@
 use strict;
 
+use open ':std', ':utf8';
+
 while( <> ) { last if /^INDEX\s+\d+\s*\z/; }	# skip TOC
 die unless defined;
 
@@ -27,6 +29,6 @@ for my $key (sort keys %seen) {
 }
 
 for my $n (sort {$a <=> $b} keys %count) {
-    print "\n$n: @{$count{$n}}\n";
+    print "$n: @{$count{$n}}\n";
 }
 	
