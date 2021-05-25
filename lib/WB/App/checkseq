@@ -1,4 +1,7 @@
 use strict;
+
+use open ':std', ':utf8';
+
 use Getopt::Long qw(:config posix_default);
 
 Getopt::Long::GetOptions(
@@ -25,7 +28,7 @@ sub compact;
 
 while( <> ) {
         last if /^INDEX\s*\z/;
-       	if( /^((\d+)(\.[A-Z\d]+)*)\s+([A-Z\x91].*\S)\s*\z/ ) {
+       	if( /^((\d+)(\.[A-Z\d]+)*)\s+([A-Z\x{2018}\x{201c}].*\S)\s*\z/ ) {
 	    	my($number, $first, $heading) = ($1, $2, $4);
 	    	next if /^\d+(\.\d+)?\s+(IMP|MP|VP)s?\b/ or
 			(/^\d+(\s+\S+){9,}/);
