@@ -1,14 +1,8 @@
 use strict;
 use charnames ();
-use Encode;
 
-# these could be command line options
+use open ':std', ':utf8';
 
-use open IN => ':utf8';
-my $terminal = 'cp-850';	# character set of DOS shell / PowerShell
-
-# cp-850 does not encode the character points 0x80-0x9f from Windows-1252
-#
 my @seen;
 
 @ARGV = map glob, @ARGV;
@@ -20,10 +14,10 @@ while( <> ) {
 
 for my $o (0 .. $#seen) {
         next unless $seen[$o];
-	my $u = chr $o;
+	    my $u = chr $o;
         printf "%4d\t%s\t%#x\t%s\n",
-		$seen[$o],
-		encode( $terminal, $u),
-		$o,
+		        $seen[$o],
+                $u,
+		        $o,
                 (charnames::viacode(ord $u)//'not defined');
 }
