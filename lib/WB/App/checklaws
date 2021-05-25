@@ -1,4 +1,7 @@
 use strict;
+
+use open ':std', ':utf8';
+
 use Getopt::Long qw(GetOptions);
 GetOptions 'prefix=s', \my $prefix or die;
 
@@ -26,7 +29,7 @@ while( <> ) {
                 @prev = ($prev[0], $law);
                 $seen[$law]++;
         }
-        elsif( /^($laws\.[A-Z\d.]*)\s+[A-Z\x91]/ ) {
+        elsif( /^($laws\.[A-Z\d.]*)\s+[A-Z\x{2018}\x{201c}]/ ) {
                 my($number, $heading) = ($1, $2);
                 _warn "Missing $prefix" if $prefix;
                 check $number;
