@@ -3,7 +3,20 @@ use strict;
 use open ':std', ':utf8';
 
 use Getopt::Long qw(GetOptions);
-GetOptions 'prefix=s', \my $prefix or die;
+GetOptions
+    'laws', \my $force, 
+    'prefix=s', \my $prefix 
+or die;
+
+die <<'USESEQ' unless $force;
+checklaws was reimplemented as checkseq in 2013
+use checklaws --laws to force running checklaws
+USESEQ
+
+warn <<PREFIX if defined $prefix;
+--prefix relates to alternative layout of the
+Laws section of the White Book in 2013 (only)
+PREFIX
 
 @ARGV = map glob, @ARGV;
 

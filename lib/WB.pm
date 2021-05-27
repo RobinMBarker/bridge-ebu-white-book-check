@@ -9,6 +9,7 @@ our $VERSION = '0.01';
 sub run {
     my $cmd = shift(@ARGV);
     do 'WB/App/'.$cmd;
+    die $@ if $@;
 }
 
 1;

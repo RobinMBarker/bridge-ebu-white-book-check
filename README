@@ -23,15 +23,23 @@ To install this module type the following:
 
 DEPENDENCIES
 
-This module requires these other modules and libraries:
+Expects input and output as UTF8.
+To set console output encoding in PowerShell:
 
-  blah blah blah
+    [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+
+DEPRECATIONS
+
+checklaws was superceeded by checkseq in 2013.
+
+checklaws --prefix relates to layout which only existed in 2013,
+and the --prefix option does not result in anything useful.
 
 COPYRIGHT AND LICENCE
 
 Put the correct copyright and licence information here.
 
-Copyright (C) 2021 by A. U. Thor
+Copyright (C) 2013, 2021 by Robin Barker
 
 This library is free software; you can redistribute it and/or modify
 it under the same terms as Perl itself, either Perl version 5.32.1 or,
