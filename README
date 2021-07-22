@@ -28,6 +28,8 @@ To set console output encoding in PowerShell:
 
     [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+checkurl requires PDFTK
+
 DEPRECATIONS
 
 checklaws was superceeded by checkseq in 2013.

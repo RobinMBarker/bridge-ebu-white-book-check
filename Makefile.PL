@@ -11,5 +11,5 @@ WriteMakefile(
     LICENSE           => 'perl',
     #Value must be from legacy list of licenses here
     #https://metacpan.org/pod/Module::Build::API
-    EXE_FILES       => [qw(bin/wb)],
+    EXE_FILES       => [qw(bin/wb bin/checkurl)],
 );

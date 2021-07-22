@@ -5,11 +5,14 @@ use WB::Longest::String ();
 
 use open ':std', ':utf8';
 
-GetOptions '-commas!', \my $show_commas,
-  '-example!', \my $show_examples,
-  '-full!',    \my $show_full,
-  '-see!',     \my $show_sees,
-  '-tags!',    \my $show_tags, '-tree!', \my $show_tree, '-all', \my $show_all
+GetOptions
+    '-commas!', \my $show_commas,
+    '-example!', \my $show_examples,
+    '-full!',   \my $show_full,
+    '-see!',    \my $show_sees,
+    '-tags!',   \my $show_tags,
+    '-tree!',   \my $show_tree, 
+    '-all',     \my $show_all
   or die "@ARGV\n";
 
 if ($show_all) {
