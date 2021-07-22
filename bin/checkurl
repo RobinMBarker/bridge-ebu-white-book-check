@@ -1,0 +1,42 @@
+use strict;
+use warnings;
+
+require LWP::UserAgent;
+my $ua = LWP::UserAgent -> new();
+
+$ENV{PATH} .= 'C:\Program Files (x86)\PDFtk Server\bin;';
+@ARGV = map {glob} @ARGV;
+
+for my $pdf (@ARGV) {
+    warn "****    $pdf\n" if @ARGV > 1;
+    open my $IN, "pdftk $pdf output - uncompress|" or die;
+    my %seen;
+    while( <$IN> ) {
+        while( /\/URI \s* \( ([^()]*) \)/xg ) {
+            my $uri = $1;
+            next unless $uri =~ /\A https? \:/x;
+            my $res = $ua->head( $uri );
+            if ( $res -> is_success ) {
+                warn "$uri repeated\n\n" 
+                    if ++$seen{$uri} == 2;
+            }
+            else {
+                warn "$uri\n". $res->status_line . "\n\n";
+            }
+        }
+    }
+    close $IN or die;
+}
+
+__END__
+perl -MLWP::UserAgent -lnwe '
+    BEGIN{our $ua=LWP::UserAgent->new}
+    while(/\/URI\s*\(([^)]*)\)/g) { 
+        my $url = $1; 
+        if($url =~ /\Ahttps?:/){ 
+            my $res=$ua->head( $url); 
+            warn $url unless $res->is_success 
+        } 
+    }
+' out.pdf 
+
