@@ -28,6 +28,7 @@ for my $pdf (@ARGV) {
     close $IN or die;
 }
 
+1;
 __END__
 perl -MLWP::UserAgent -lnwe '
     BEGIN{our $ua=LWP::UserAgent->new}

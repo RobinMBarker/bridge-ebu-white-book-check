@@ -3,6 +3,7 @@ MANIFEST
 README
 t/WB.t
 t/Longest.t
+t/checkurl.t
 lib/WB.pm
 lib/WB/Longest/Array.pm
 lib/WB/Longest/Number.pm
