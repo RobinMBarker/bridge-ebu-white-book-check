@@ -1,7 +1,9 @@
 use strict;
 use warnings;
 
-our $VERSION = 0.02;
+our $VERSION = 0.03;
+
+$ENV{PATH} .= 'C:\Program Files (x86)\PDFtk Server\bin;';
 
 use Getopt::Long qw(GetOptions :config posix_defaults);
 
@@ -31,7 +33,7 @@ for my $pdf (@ARGV) {
     }
     close $IN or die;
     for my $uri (sort keys %seen) {
-        printf "%4d\t%s", $seen{$uri}, $uri
+        printf "%4d\t%s\n", $seen{$uri}, $uri
     }
 }
 
