@@ -3,10 +3,12 @@ use warnings;
 
 our $VERSION = 0.02;
 
+use Getopt::Long qw(GetOptions :config posix_defaults);
+
 require LWP::UserAgent;
 my $ua = LWP::UserAgent -> new();
 
-$ENV{PATH} .= 'C:\Program Files (x86)\PDFtk Server\bin;';
+GetOptions ( 'a|all' => \my $all ) or die;
 @ARGV = map {glob} @ARGV;
 
 for my $pdf (@ARGV) {
@@ -28,6 +30,9 @@ for my $pdf (@ARGV) {
         }
     }
     close $IN or die;
+    for my $uri (sort keys %seen) {
+        printf "%4d\t%s", $seen{$uri}, $uri
+    }
 }
 
 1;
