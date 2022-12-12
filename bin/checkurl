@@ -1,7 +1,7 @@
 use strict;
 use warnings;
 
-our $VERSION = 0.01;
+our $VERSION = 0.02;
 
 require LWP::UserAgent;
 my $ua = LWP::UserAgent -> new();
@@ -11,7 +11,7 @@ $ENV{PATH} .= 'C:\Program Files (x86)\PDFtk Server\bin;';
 
 for my $pdf (@ARGV) {
     warn "****    $pdf\n" if @ARGV > 1;
-    open my $IN, "pdftk $pdf output - uncompress|" or die;
+    open my $IN, qq{pdftk "$pdf" output - uncompress|} or die;
     my %seen;
     while( <$IN> ) {
         while( /\/URI \s* \( ([^()]*) \)/xg ) {
