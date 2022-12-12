@@ -1,6 +1,8 @@
 use strict;
 use warnings;
 
+our $VERSION = 0.01;
+
 require LWP::UserAgent;
 my $ua = LWP::UserAgent -> new();
 
