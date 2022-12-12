@@ -1,23 +1,32 @@
 use strict;
 use warnings;
 
-our $VERSION = 0.03;
+our $VERSION = 0.04;
 
 $ENV{PATH} .= 'C:\Program Files (x86)\PDFtk Server\bin;';
 
 use Getopt::Long qw(GetOptions :config posix_defaults);
-
 require LWP::UserAgent;
-my $ua = LWP::UserAgent -> new();
 
-GetOptions ( 'a|all' => \my $all ) or die;
-@ARGV = map {glob} @ARGV;
+main() unless caller;
 
-for my $pdf (@ARGV) {
-    warn "****    $pdf\n" if @ARGV > 1;
-    open my $IN, qq{pdftk "$pdf" output - uncompress|} or die;
-    my %seen;
-    while( <$IN> ) {
+sub main {
+    my $ua = LWP::UserAgent -> new();
+
+    GetOptions ( 'a|all' => \my $all,
+                'o|out' => \my $out ) or die;
+    if ( $out ) {
+        $all++;
+        open OUT, '>', $out or die;
+        select OUT;
+    }
+    @ARGV = map {glob} @ARGV;
+
+    for my $pdf (@ARGV) {
+      warn "****    $pdf\n" if @ARGV > 1;
+      open my $IN, qq{pdftk "$pdf" output - uncompress|} or die;
+      my %seen;
+      while( <$IN> ) {
         while( /\/URI \s* \( ([^()]*) \)/xg ) {
             my $uri = $1;
             next unless $uri =~ /\A https? \:/x;
@@ -30,11 +39,15 @@ for my $pdf (@ARGV) {
                 warn "$uri\n". $res->status_line . "\n\n";
             }
         }
-    }
-    close $IN or die;
-    for my $uri (sort keys %seen) {
+      }
+      close $IN or die;
+      next unless $all;
+      
+      for my $uri (sort keys %seen) {
         printf "%4d\t%s\n", $seen{$uri}, $uri
+      }
     }
+    close OUT if $out;
 }
 
 1;
