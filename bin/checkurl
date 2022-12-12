@@ -1,7 +1,7 @@
 use strict;
 use warnings;
 
-our $VERSION = 0.04;
+our $VERSION = 0.05;
 
 $ENV{PATH} .= 'C:\Program Files (x86)\PDFtk Server\bin;';
 
@@ -14,10 +14,10 @@ sub main {
     my $ua = LWP::UserAgent -> new();
 
     GetOptions ( 'a|all' => \my $all,
-                'o|out' => \my $out ) or die;
+                'o|out=s' => \my $out ) or die;
     if ( $out ) {
         $all++;
-        open OUT, '>', $out or die;
+        open OUT, '>', $out or die "Can't open $out: $!\n";
         select OUT;
     }
     @ARGV = map {glob} @ARGV;
