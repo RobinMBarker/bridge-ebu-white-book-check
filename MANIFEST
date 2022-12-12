@@ -4,6 +4,7 @@ README
 t/WB.t
 t/Longest.t
 t/checkurl.t
+t/data/blue-book.pdf
 lib/WB.pm
 lib/WB/Longest/Array.pm
 lib/WB/Longest/Number.pm
