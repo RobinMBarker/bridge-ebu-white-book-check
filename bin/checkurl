@@ -8,13 +8,22 @@ $ENV{PATH} .= 'C:\Program Files (x86)\PDFtk Server\bin;';
 use Getopt::Long qw(GetOptions :config posix_defaults);
 require LWP::UserAgent;
 
+use Pod::Usage;
+
 main() unless caller;
 
 sub main {
     my $ua = LWP::UserAgent -> new();
 
-    GetOptions ( 'a|all' => \my $all,
-                'o|out=s' => \my $out ) or die;
+    GetOptions( 'a|all'     => \my $all,
+                'o|out=s'   => \my $out,
+                'h|help'    => \my $help,
+                'v|version' => \my $version,
+        ) or die;
+
+    pod2usage(1) if $help;
+    warn "$0 version $VERSION\n" if $version;
+
     if ( $out ) {
         $all++;
         open OUT, '>', $out or die "Can't open $out: $!\n";
@@ -52,14 +61,44 @@ sub main {
 
 1;
 __END__
-perl -MLWP::UserAgent -lnwe '
-    BEGIN{our $ua=LWP::UserAgent->new}
-    while(/\/URI\s*\(([^)]*)\)/g) { 
-        my $url = $1; 
-        if($url =~ /\Ahttps?:/){ 
-            my $res=$ua->head( $url); 
-            warn $url unless $res->is_success 
-        } 
-    }
-' out.pdf 
 
+
+=head1 NAME
+
+checkurl
+
+=head1 USAGE
+
+checkurl -h
+
+checkurl -v
+
+checkurl [-a] [-o file] file.pdf
+
+=head1 OPTIONS
+
+=over
+
+=item -h
+
+Show help
+
+=item -v
+
+Show version
+
+=item -a
+
+=item --all
+
+Show all URLs
+
+=item -o file
+
+=item --out file
+
+Output to file
+
+=back
+
+=cut
