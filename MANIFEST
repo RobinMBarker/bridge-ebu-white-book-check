@@ -14,7 +14,6 @@ lib/WB/App/checkdots
 lib/WB/App/checkindex
 lib/WB/App/checklaws
 lib/WB/App/checkseq
-lib/WB/App/checkurl
 lib/WB/App/nonascii
 bin/wb
 bin/checkurl
