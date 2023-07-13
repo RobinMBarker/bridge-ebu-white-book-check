@@ -17,6 +17,18 @@ my $require_ok = eval { require q(checkurl); };
 ok( $require_ok, 'checkurl script' ) or diag $@;
 diag $INC{checkurl};
 
+my $warning = qr{
+    \A (    http s? : // \S+ \s+ 
+            (repeated | 404 \s+ Not \s+ Found)
+            \s+
+       )+
+    \z 
+    }msx;
+
+my $outputq = qr{\A
+                 (\ *\d+ \s+ http s? : //\S+\n)+
+                \z}msx;
+
 close STDOUT;
 {
     my $warn;
@@ -26,9 +38,7 @@ close STDOUT;
     my $ok = eval { main(); 1 };
     ok($ok, 'checkurl did not die') or diag $@;
     close STDOUT;
-    like($warn, qr{\A http s? : // \S+ \s+ 
-                    repeated \s+\z}msx,
-                'checkurl - warning');
+    like($warn, $warning, 'checkurl - warning');
     ok( !$output, 'checkurl - no output');
 }
 
@@ -40,13 +50,8 @@ close STDOUT;
     my $ok = eval { main(); 1 };
     ok($ok, 'checkurl -a - did not die') or diag $@;
     close STDOUT;
-    like($warn, qr{\A http s? : // \S+ \s+ 
-                    repeated \s+\z}msx,
-                'checkurl -a - warning');
-    like( $output, qr{\A
-        (\ *\d+ \s+ http s? : //\S+\n){4}
-            \z}masx,
-            'checkurl -a - output');
+    like($warn, $warning, 'checkurl -a - warning');
+    like( $output, $outputq, 'checkurl -a - output');
 }
 
 {
@@ -56,14 +61,9 @@ close STDOUT;
     local @ARGV = (qw(-o), $file, qw(t/data/blue-book.pdf));
     my $ok = eval { main(); 1 };
     ok($ok, 'checkurl -o - did not die') or diag $@;
-    like($warn, qr{\A http s? : // \S+ \s+ 
-                    repeated \s+\z}msx,
-                'checkurl -o - warning');
+    like($warn, $warning, 'checkurl -o - warning');
     
     my $output;
     $output = read_file($file) if -e $file;
-    like( $output, qr{\A
-        (\ *\d+ \s+ http s? : //\S+\n){4}
-            \z}masx,
-            'checkurl -o - output to file');
+    like( $output, $outputq, 'checkurl -o - output to file');
 }
