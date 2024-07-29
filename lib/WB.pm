@@ -4,7 +4,7 @@ use 5.008;
 use strict;
 use warnings;
 
-our $VERSION = '0.10';  # checkurl
+our $VERSION = '0.11';  # checkurl
 
 sub run {
     my $cmd = shift(@ARGV);
