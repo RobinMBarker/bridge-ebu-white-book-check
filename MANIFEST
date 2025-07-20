@@ -5,7 +5,10 @@ t/WB.t
 t/Longest.t
 t/checkurl.t
 t/data/blue-book.pdf
+t/data/white-book.pdf
+t/data/white-book.txt
 lib/WB.pm
+lib/WB/PDF.pm
 lib/WB/Longest/Array.pm
 lib/WB/Longest/Number.pm
 lib/WB/Longest/String.pm
