@@ -5,6 +5,10 @@ use open ':std', ':utf8';
 
 use Getopt::Long qw(:config posix_default);
 
+sub _warn;
+sub check;
+sub compact;
+
 Getopt::Long::GetOptions(
     'level|l:i'  => \( my $level = -1 ),
     'missing|m!' => \my $missing,
@@ -13,24 +17,22 @@ my $all_level = $level < 0;
 $missing //= 1 if $all_level;
 
 @ARGV = map glob, @ARGV;
+WB::PDF->pdftotext;
 
 while (<>) { last if /^INDEX\s+\d+\s*\z/ }
-defined or die;
+defined or die "No INDEX";
+
+$SIG{__WARN__} = sub { die $_[0], $_ };
 
 my $laws;
 my @seen;
 my @prev;
 
-$SIG{__WARN__} = sub { die $_[0], $_ };
-
-sub _warn;
-sub check;
-sub compact;
-
-WB::PDF->pdftotext;
-
 while (<>) {
     last if /^INDEX\s*\z/;
+    next if m{^\d{1,2} \s+ \S+ \s+ \d{4} 
+                (\s+ (DRAFT | FINAL))* 
+                \s+ \d+ \s*\z}msx;      # ignore date in footer
     if (/^((\d+)(\.[A-Z\d]+)*)\s+([A-Z\x{2018}\x{201c}].*\S)\s*\z/) {
         my ( $number, $first, $heading ) = ( $1, $2, $4 );
         next
