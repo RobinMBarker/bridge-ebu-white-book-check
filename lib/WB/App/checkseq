@@ -1,4 +1,5 @@
 use strict;
+use WB::PDF;
 
 use open ':std', ':utf8';
 
@@ -25,6 +26,8 @@ $SIG{__WARN__} = sub { die $_[0], $_ };
 sub _warn;
 sub check;
 sub compact;
+
+WB::PDF->pdftotext;
 
 while (<>) {
     last if /^INDEX\s*\z/;

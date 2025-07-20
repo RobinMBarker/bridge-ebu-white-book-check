@@ -2,6 +2,10 @@ use strict;
 
 use open ':std', ':utf8';
 
+use WB::PDF;
+
+WB::PDF->pdftotext;
+
 while (<>) { last if /^INDEX\s+\d+\s*\z/; }    # skip TOC
 die unless defined;
 

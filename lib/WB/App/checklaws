@@ -1,4 +1,5 @@
 use strict;
+use WB::PDF;
 
 use open ':std', ':utf8';
 
@@ -19,6 +20,8 @@ Laws section of the White Book in 2013 (only)
 PREFIX
 
 @ARGV = map glob, @ARGV;
+WB::PDF->pdftotext;
+
 
 while (<>) { last if /^index\s+\d+\s*\z/i }
 defined or die;
