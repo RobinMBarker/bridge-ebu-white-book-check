@@ -22,8 +22,6 @@ WB::PDF->pdftotext;
 while (<>) { last if /^INDEX\s+\d+\s*\z/ }
 defined or die "No INDEX";
 
-$SIG{__WARN__} = sub { die $_[0], $_ };
-
 my $laws;
 my @seen;
 my @prev;
@@ -128,7 +126,7 @@ sub check {
 
 sub _warn {
     my $list = join '.', @prev;
-    print $_[0], " after $list\n$_\n";
+    warn $_[0], " after $list\n$_\n";
 }
 
 sub group {

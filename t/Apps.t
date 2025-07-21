@@ -24,6 +24,7 @@ for my $app (@Apps) {
     my $ok = eval { WB->run; 1 };
     ok($ok, $app.' did not die');
     close STDOUT;
+    diag "$app: warn\n$warn" if $warn;
 }
 
 for my $app (qw(checklaws)) {
@@ -45,7 +46,7 @@ for my $app (qw(checkseq)) {
     ok($ok, $app.' did not die');
     ok(!$warn, $app.' no warnings');
     close STDOUT;
-    unlike( $output, qr{^Wrong}msx, $app. " not Wrong");
+    unlike( $output, qr{^Wrong}ms, $app. " not Wrong");
 }
 
 

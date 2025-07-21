@@ -8,7 +8,9 @@ our $VERSION = '0.9';
 
 sub run {
     my $cmd = shift(@ARGV);
-    do 'WB/App/'.$cmd;
+    my $path = 'WB/App/'.$cmd;
+    do $path;
+    die "$cmd not found" unless $INC{$path};
     die $@ if $@;
 }
 
