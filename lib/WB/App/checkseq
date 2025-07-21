@@ -128,7 +128,7 @@ sub check {
 
 sub _warn {
     my $list = join '.', @prev;
-    print STDERR $_[0], " after $list\n$_\n";
+    print $_[0], " after $list\n$_\n";
 }
 
 sub group {

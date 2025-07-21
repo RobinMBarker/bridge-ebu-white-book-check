@@ -4,6 +4,11 @@ use WB::PDF;
 use open ':std', ':utf8';
 
 use Getopt::Long qw(GetOptions);
+
+sub _warn;
+sub check;
+sub compact;
+
 GetOptions
     'laws', \my $force, 
     'prefix=s', \my $prefix 
@@ -34,10 +39,6 @@ defined or die;
 
 my @prev = ( $laws, 0 );
 my @seen;
-
-sub _warn;
-sub check;
-sub compact;
 
 while (<>) {
     last if /^index/i;
@@ -97,8 +98,6 @@ sub check {
 }
 
 sub _warn {
-
-    #    return unless $laws;
     my $list = join '.', @prev;
     $list =~ s/^\d*\./$prefix/ if $laws and $prefix;
     print $_[0], " after $list\n$_\n";

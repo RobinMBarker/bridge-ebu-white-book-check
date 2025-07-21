@@ -8,11 +8,11 @@
 use strict;
 use warnings;
 
-use Test::More tests => 1;
-BEGIN { use_ok('WB') };
+use Test::More;
 
-#########################
-
-# Insert your test code below, the Test::More module is use()ed here so read
-# its man page ( perldoc Test::More ) for help writing this test script.
+my @mods = map q{WB::}.$_,  q(PDF), 
+            map q{Longest::}.$_, qw(Array Number String); 
+plan tests => 1 + @mods;
+use_ok('WB');
+for my $mod (@mods) { use_ok($mod) }
 

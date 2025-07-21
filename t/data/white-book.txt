@@ -3075,14 +3075,7 @@ Special tournament regulations are devised by the Tournament Organiser to cater 
 contestants eliminated from a main event at different stages, for example joining a Swiss event.
 Details are available on request from EBU headquarters. Contact details can be found in §0.4.
 The formula is:
-CF =
-1
-X
-SQ
-x
-NumQ
-x MaxF
-2 MaxQ NumF
+CF = 1 X SQ x NumQ x MaxF 2 MaxQ NumF
 where
 CF = carry-forward score in MP to be awarded to the contestant
 SQ = score in MP obtained by the contestant in the qualifier

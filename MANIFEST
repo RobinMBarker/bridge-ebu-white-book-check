@@ -2,6 +2,7 @@ Makefile.PL
 MANIFEST
 README
 t/WB.t
+t/Apps.t
 t/Longest.t
 t/checkurl.t
 t/data/blue-book.pdf
