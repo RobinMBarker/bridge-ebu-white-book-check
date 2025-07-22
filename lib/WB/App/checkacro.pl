@@ -1,12 +1,23 @@
 use strict;
+use warnings;
+use Pod::Usage;
+use Getopt::Long qw(GetOptions :config posix_defaults);
 
 use open ':std', ':utf8';
 
 use WB::PDF;
 
+GetOptions( 'h|help' => \my $help,
+            'v|version' => \my $version
+) or pod2usage(-input => __FILE__);
+
+pod2usage(-verbose=>1, -input => __FILE__) if $help;
+WB->show_version(__FILE__) if $version;
+
+@ARGV = map {glob} @ARGV;
 WB::PDF->pdftotext;
 
-while (<>) { last if /^INDEX\s+\d+\s*\z/; }    # skip TOC
+while (<>) { last if /^INDEX\s+\d+\s*\z/; }    # skip TOCi
 die unless defined;
 
 my %seen;
@@ -36,3 +47,20 @@ for my $n ( sort { $a <=> $b } keys %count ) {
     print "$n: @{$count{$n}}\n";
 }
 
+1;
+
+__END__
+
+=head1 NAME
+
+checkacro - report acronyms in PDF
+
+=head1 USAGE
+
+    wb checkacro -h
+
+    wb checkacro -v
+
+    wb checkacro file.pdf
+
+=cut
