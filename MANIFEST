@@ -5,6 +5,7 @@ t/WB.t
 t/Apps.t
 t/Longest.t
 t/checkurl.t
+t/pod.t
 t/data/blue-book.pdf
 t/data/white-book.pdf
 t/data/white-book.txt
@@ -13,11 +14,11 @@ lib/WB/PDF.pm
 lib/WB/Longest/Array.pm
 lib/WB/Longest/Number.pm
 lib/WB/Longest/String.pm
-lib/WB/App/checkacro
-lib/WB/App/checkdots
-lib/WB/App/checkindex
-lib/WB/App/checklaws
-lib/WB/App/checkseq
-lib/WB/App/nonascii
+lib/WB/App/checkacro.pl
+lib/WB/App/checkdots.pl
+lib/WB/App/checkindex.pl
+lib/WB/App/checklaws.pl
+lib/WB/App/checkseq.pl
+lib/WB/App/nonascii.pl
 bin/wb
 bin/checkurl
