@@ -1,5 +1,27 @@
 use strict;
 use warnings;
 use WB;
+use Pod::Usage;
+pod2usage(1) unless @ARGV;
 WB->run;
 1;
+
+
+__END__
+
+
+=head1 NAME
+
+wb - command to run subcommands to check white-book.pdf
+
+=head1 USAGE
+
+    wb checkacro [options] white-book.pdf
+    wb checkdots [options] white-book.pdf
+    wb checkindex [options] white-book.pdf
+    wb checklaws [options] white-book.pdf
+    wb checkseq  [options] white-book.pdf
+    wb nonascii  [options] white-book.pdf
+
+=cut
+
