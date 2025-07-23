@@ -1,16 +1,19 @@
 WB version 1.00
 ===============
 
-The README is used to introduce the module and provide instructions on
-how to install the module, any machine dependencies it may have (for
-example C compilers and installed libraries) and any other information
-that should be provided before the module is installed.
+WB (White Book) distibution provides scripts for checking the 
+structure/layout for the EBU White Book PDF (white-book.pdf) 
+and other PDF files.
 
-A README file is required for CPAN modules since CPAN extracts the
-README file from a module distribution so that people browsing the
-archive can use it get an idea of the modules uses. It is usually a
-good idea to provide version information here so that people can
-decide whether fixes for the module are worth downloading.
+The package provides 
+    checkurl script 
+    wb command: with subcommands
+        checkacro
+        checkdots
+        checkindex
+        checklaws (deprecated)
+        checkseq
+        nonascii
 
 INSTALLATION
 
@@ -30,7 +33,7 @@ To set console output encoding in PowerShell:
 
 checkurl and the wb subcommands require PDFtk - the PDF toolkit
 https://www.pdflabs.com/tools/pdftk-the-pdf-toolkit/
-::
+
 DEPRECATIONS
 
 checklaws was superceeded by checkseq in 2013.
