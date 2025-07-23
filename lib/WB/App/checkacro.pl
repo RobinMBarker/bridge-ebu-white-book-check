@@ -11,7 +11,7 @@ GetOptions( 'h|help' => \my $help,
             'v|version' => \my $version
 ) or pod2usage(-input => __FILE__);
 
-pod2usage(-verbose=>1, -input => __FILE__) if $help;
+pod2usage(-verbose=>2, -input => __FILE__) if $help;
 WB->show_version(__FILE__) if $version;
 
 @ARGV = map {glob} @ARGV;
