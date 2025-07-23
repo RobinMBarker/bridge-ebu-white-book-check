@@ -19,7 +19,3 @@ for my $app (qw(checkseq)) {
     close STDOUT;
     unlike( $output, qr{^Wrong}ms, $app. " not Wrong");
 }
-
-
-
-
