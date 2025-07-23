@@ -5,6 +5,8 @@ t/WB.t
 t/Apps.t
 t/Longest.t
 t/checkurl.t
+t/checklaws.t 
+t/checkseq.t
 t/pod.t
 t/data/blue-book.pdf
 t/data/white-book.pdf
