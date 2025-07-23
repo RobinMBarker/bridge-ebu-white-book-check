@@ -45,6 +45,7 @@ for my $app (qw(checkseq)) {
     my $ok = eval { WB->run; 1 };
     ok($ok, $app.' did not die');
     ok(!$warn, $app.' no warnings');
+    diag $warn if $warn;
     close STDOUT;
     unlike( $output, qr{^Wrong}ms, $app. " not Wrong");
 }
