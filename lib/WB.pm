@@ -49,6 +49,23 @@ C<checkacro>, C<checkdots>, C<checkindex>,
 C<checklaws> (deprecated), C<checkseq>, and
 C<nonascii>.
 
+=head1 DEPENDENCIES
+
+=head2 UTF8
+
+Expects input and output as UTF8.
+
+To set console output encoding in PowerShell:
+
+    [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+
+=head2 PDFTK
+
+C<checkurl> requires PDFTK C<pdftk> to decompress PDF.
+
+C<wb> subcommands require PDFTK C<pdftotext> 
+to convert PDF input to text.
+
 =head1 AUTHOR
 
 Robin Barker r.m.barker@btinternet.com
