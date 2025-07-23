@@ -1,4 +1,4 @@
-
+use strict;
 use warnings;
 use Pod::Usage;
 use Getopt::Long qw(GetOptions :config posix_defaults);

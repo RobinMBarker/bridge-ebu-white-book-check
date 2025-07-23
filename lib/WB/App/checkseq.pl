@@ -1,4 +1,7 @@
 use strict;
+use warnings;
+use Pod::Usage;
+use Getopt::Long qw(:config posix_defaults);
 use WB::PDF;
 
 use open ':std', ':utf8';
@@ -12,7 +15,13 @@ sub compact;
 Getopt::Long::GetOptions(
     'level|l:i'  => \( my $level = -1 ),
     'missing|m!' => \my $missing,
-) or die;
+    'h|help'    => \my $help,
+    'v|version' => \my $version,
+) or pod2usage(-input => __FILE__);
+
+pod2usage(-verbose=>2, -input => __FILE__) if $help;
+WB->show_version(__FILE__) if $version;
+
 my $all_level = $level < 0;
 $missing //= 1 if $all_level;
 
@@ -149,3 +158,48 @@ sub compact {
     return join ", ", map { @$_ > 2 ? "$_->[0]-$_->[-1]" : @$_ } ( group @_ );
 }
 
+1;
+
+__END__
+
+=head1 NAME
+
+checkseq - report errors in sequence of headings in White Book PDF
+
+=head1 USAGE
+
+    wb checkseq -h
+
+    wb checkseq -v
+
+    wb checkseq [--level number] [--[no]missing] file.pdf
+
+=head1 DESCRIPTION
+
+Supercedes C<wb checklaws>
+
+=head2 OPTIONS
+
+=over
+
+=item B<-l> I<number>
+
+=item B<--level> I<number>
+
+Control level of heading in summary.
+
+Default is -1: report all heading numbers.
+
+=item B<--m>
+
+=item B<--missing>
+
+=item B<--nomissing>
+
+Report missing Law numbers.
+
+Default ON if --level omitted.
+
+=back
+
+=cut
