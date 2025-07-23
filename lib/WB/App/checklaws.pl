@@ -1,32 +1,43 @@
-use strict;
+
+use warnings;
+use Pod::Usage;
+use Getopt::Long qw(GetOptions :config posix_defaults);
 use WB::PDF;
 
 use open ':std', ':utf8';
-
-use Getopt::Long qw(GetOptions);
 
 sub _warn;
 sub check;
 sub compact;
 
-GetOptions
+GetOptions( 
     'laws', \my $force, 
     'prefix=s', \my $prefix 
-or die;
+    , 
+    'h|help' => \my $help,
+    'v|version' => \my $version
+) or pod2usage(-input => __FILE__);
 
-die <<'USESEQ' unless $force;
+pod2usage(-verbose=>2, -input => __FILE__) if $help;
+WB->show_version(__FILE__) if $version;
+
+pod2usage(  -verbose    => 1, 
+            -input      => __FILE__,
+            -message    => <<'USESEQ') unless $force;
 checklaws was reimplemented as checkseq in 2013
 use checklaws --laws to force running checklaws
 USESEQ
 
-warn <<PREFIX if defined $prefix;
+pod2usage(  -verbose    => 1, 
+            -input      => __FILE__,
+           '-exitval'   => 'NOEXT',
+            -message    => <<'PREFIX') if defined $prefix;
 --prefix relates to alternative layout of the
 Laws section of the White Book in 2013 (only)
 PREFIX
 
 @ARGV = map glob, @ARGV;
 WB::PDF->pdftotext;
-
 
 while (<>) { last if /^index\s+\d+\s*\z/i }
 defined or die;
@@ -123,3 +134,48 @@ sub compact {
     return join ", ", map { @$_ > 2 ? "$_->[0]-$_->[-1]" : @$_ } ( group @_ );
 }
 
+1;
+
+__END__
+
+=head1 NAME
+
+checklaws - report errors in sequence of Laws in White Book PDF
+
+=head1 USAGE
+
+    wb checklaws -h
+
+    wb checklaws -v
+
+    wb checklaws --laws [--prefix string] file.pdf
+
+=head1 DESCRIPTION
+
+=head2 DEPRECATED
+
+This script was a precursor to C<wb checkseq> which checks 
+the sequence of all sections.
+
+C<checklaws> was reimplemented as C<checkseq> in 2013.
+
+=head2 OPTIONS
+
+=over
+
+=item B<--laws>
+
+Force C<wb checklaws> to run.
+
+use C<wb checklaws --laws> to force running C<checklaws>
+
+=item B<--prefix> I<string>
+
+Set initial prefix of numbering in Laws section.
+
+This option relates to alternative layout of the
+Laws section of the White Book in 2013 (only)
+
+=back
+
+=cut

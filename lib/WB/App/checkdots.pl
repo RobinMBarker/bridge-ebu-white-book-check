@@ -32,7 +32,7 @@ while (<>) {
     }
 }
 
-__END__//
+__END__
 
 =head1 NAME
 
