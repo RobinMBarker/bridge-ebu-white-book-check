@@ -1,25 +1,30 @@
 use strict;
 use Getopt::Long qw(GetOptions);
+use Pod::Usage;
+
 use charnames           ();
 use WB::Longest::String ();
 use WB::PDF;
 
 use open ':std', ':utf8';
 
-GetOptions
+GetOptions (
     '-commas!', \my $show_commas,
-    '-example!', \my $show_examples,
-    '-full!',   \my $show_full,
+    '-example!',    \my $show_examples,
     '-see!',    \my $show_sees,
     '-tags!',   \my $show_tags,
     '-tree!',   \my $show_tree, 
-    '-all',     \my $show_all
-  or die "@ARGV\n";
+    '-all',     \my $show_all,
+    'h|help' => \my $help,
+    'v|version' =>  \my $version,
+) or pod2usage(-input => __FILE__);
+
+pod2usage(-verbose=>2, -input => __FILE__) if $help;
+WB->show_version(__FILE__) if $version;
 
 if ($show_all) {
     $show_commas   //= 1;
     $show_examples //= 1;
-    $show_full     //= 1;
     $show_sees     //= 1;
     $show_tags     //= 1;
     $show_tree     //= 1;
@@ -40,7 +45,7 @@ while (<>) {
         or ( @item and $item[-1] =~ /\bsee\s+\z/ )
       )
     {
-        $item[-1] =~ s/\n/$_/;
+        $item[-1] =~ s/\n/ $_/;
     }
     else {
         push @item, $_;
@@ -75,7 +80,7 @@ for my $item (@item) {
     s/^Law\s+(\d+)/sprintf "Law%3d", $1/e;
     my $tag = $_;
     push @tag, $tag;
-    s/s\z// if $show_full;
+    s/s\z// if $show_tags;
     push @{ $list{ +lc }{$tag} }, $item;
 }
 
@@ -93,7 +98,7 @@ if ($show_commas) {
     }
 }
 
-if ( $show_tags or $show_full ) {
+if ( $show_tags ) {
     print "\n**  TAGS  **\n";
     for my $hash ( sort grep { 1 < keys %{ $list{$_} } } keys %list ) {
         print "\n";
@@ -151,3 +156,75 @@ sub clash {
     }
 }
 
+@ARGV = map glob, @ARGV;
+WB::PDF->pdftotext;
+
+while (<>) {
+    for my $dot (/\d+(?:\.\d+){2,}/g) {
+        my @d = split /\./, $dot;
+        die $dot if @d < 3;
+        print "\n****\t$dot\n$_"
+          if @d > 4
+          or $d[0] > 8
+          or ( $d[0] < 8  and ( $d[1] == 0 or $d[1] > 9 ) )
+          or ( $d[0] == 8 and $d[1] > 93 )
+          or $d[2] == 0
+          or $d[2] > 19    # Allow '8.12.15'
+          or ( @d == 4 and ( $d[3] == 0 or $d[3] > 11 ) );
+    }
+}
+
+__END__
+
+=head1 NAME
+
+checkindex - report index in White Book PDF
+
+=head1 USAGE
+
+    wb checkindex -h
+
+    wb checkindex -v
+
+    wb checkdots [--[no]commas] [--[no]example] [--[no]see]
+                 [--[no]tags] [--[no]tree] [--all] file.pdf
+
+=head1 OPTIONS
+
+=over
+
+=item B<-h> B<--help>
+
+Show manual page
+
+=item B<-v> B<--version>
+
+Report package version
+
+=item B<--all>
+
+Show all: default other options to ON.
+
+=item B<--commas>|B<--nocommas>
+
+Show commas: report index entries with embedded punctuation
+
+=item B<--example>|B<--noexample>
+
+Show examples: report index entries with "example"
+
+=item B<--see>|B<--nosee>
+
+Show see: report index enties which refer to other entries, 
+using "see".
+
+=item B<--tags>|B<--notags>
+
+Show tags: report repeated second-level entries, 
+with singular and plurals counted as the same.
+
+=item B<--tree>|B<--notree>
+
+Show tree: show entire index as a tree
+
+=back
