@@ -19,7 +19,7 @@ sub show_version {
     $file //= $0;
     print $file . 
             ": package " . $pack . 
-            ", version ". $pack->VERSION . "\n";
+            ": version ". $pack->VERSION . "\n\n";
     exit;
 }
 
