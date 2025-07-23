@@ -59,11 +59,11 @@ To set console output encoding in PowerShell:
 
     [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
-=head2 PDFTK
+=head2 PDFtK
 
-C<checkurl> requires PDFTK C<pdftk> to decompress PDF.
+C<checkurl> requires PDFtk C<pdftk> to decompress PDF.
 
-C<wb> subcommands require PDFTK C<pdftotext> 
+C<wb> subcommands require PDFtk C<pdftotext> 
 to convert PDF input to text.
 
 =head1 AUTHOR
@@ -72,7 +72,7 @@ Robin Barker r.m.barker@btinternet.com
 
 =head1 COPYRIGHT AND LICENSE
 
-Copyright (C) 2021 by Robin Barker
+Copyright (C) 2025 by Robin Barker
 
 This library is free software; you can redistribute it and/or modify
 it under the same terms as Perl itself, either Perl version 5.32.1 or,

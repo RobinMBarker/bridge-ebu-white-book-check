@@ -28,8 +28,9 @@ To set console output encoding in PowerShell:
 
     [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
-checkurl requires PDFTK
-
+checkurl and the wb subcommands require PDFtk - the PDF toolkit
+https://www.pdflabs.com/tools/pdftk-the-pdf-toolkit/
+::
 DEPRECATIONS
 
 checklaws was superceeded by checkseq in 2013.
@@ -39,9 +40,7 @@ and the --prefix option does not result in anything useful.
 
 COPYRIGHT AND LICENCE
 
-Put the correct copyright and licence information here.
-
-Copyright (C) 2013, 2021 by Robin Barker
+Copyright (C) 2013, 2025 by Robin Barker
 
 This library is free software; you can redistribute it and/or modify
 it under the same terms as Perl itself, either Perl version 5.32.1 or,
