@@ -1,47 +1,46 @@
-WB version 1.00
-===============
+# WB version 1.00
 
 WB (White Book) distibution provides scripts for checking the 
 structure/layout for the EBU White Book PDF (white-book.pdf) 
 and other PDF files.
 
 The package provides 
-    checkurl script 
-    wb command: with subcommands
-        checkacro
-        checkdots
-        checkindex
-        checklaws (deprecated)
-        checkseq
-        nonascii
+*    checkurl script 
+*    wb command: with subcommands
+ -       checkacro
+ -       checkdots
+ -       checkindex
+ -       checklaws (deprecated)
+ -       checkseq
+ -       nonascii
 
-INSTALLATION
+## INSTALLATION
 
 To install this module type the following:
 
-   perl Makefile.PL
-   make
-   make test
-   make install
+>   perl Makefile.PL
+>   make
+>   make test
+>   make install
 
-DEPENDENCIES
+## DEPENDENCIES
 
 Expects input and output as UTF8.
 To set console output encoding in PowerShell:
 
-    [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+>    [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 checkurl and the wb subcommands require PDFtk - the PDF toolkit
 https://www.pdflabs.com/tools/pdftk-the-pdf-toolkit/
 
-DEPRECATIONS
+## DEPRECATIONS
 
 checklaws was superceeded by checkseq in 2013.
 
 checklaws --prefix relates to layout which only existed in 2013,
 and the --prefix option does not result in anything useful.
 
-COPYRIGHT AND LICENCE
+## COPYRIGHT AND LICENCE
 
 Copyright (C) 2013, 2025 by Robin Barker
 
