@@ -66,6 +66,92 @@ C<checkurl> requires PDFtk C<pdftk> to decompress PDF.
 C<wb> subcommands require PDFtk C<pdftotext> 
 to convert PDF input to text.
 
+=head1 HISTORY
+
+Started in 2013, as individual scripts.
+
+=over 
+
+=item init
+
+2016-07-24  Robin Barker
+
+Added six scripts (not checkurl), and a test.
+
+=item 0.01
+
+2021-07-22  Robin Barker
+
+Add bin/checkurl, bin/wb
+
+Moved six script to C<wb> subcommands
+
+=item 0.12 (checkurl)
+
+2022-12-12  Robin Barker
+
+Add VERSION to bin/checkurl
+
+Fix quoting in pdftk command
+
+=item 0.03 (checkurl)
+
+2022-12-12  Robin Barker
+
+Add checkurl -a
+
+=item 0.04 (checkurl)
+   
+2022-12-12  Robin Barker
+
+Add checkurl --out
+
+Test checkurl
+
+=item 0.05 (checkurl)
+
+2022-12-12  Robin Barker
+
+Fix/test checkurl -out
+
+=item 0.10 (checkurl)
+
+2023-07-13  Robin Barker
+
+Add checkurl -h, -v.
+
+Add POD to checkurl (for -h)
+
+=item 0.11 (checkurl)
+
+2024-07-29  Robin Barker
+
+Use BAIL_OUT in tests when checkurl does not run
+
+=item 0.90 (WB)
+
+2025-07-21  Robin Barker
+
+Preprocess PDF with pdftotext for wb subcommands
+
+Test wb subcommands, and fix test data
+
+Ignore footer in checkseq
+
+=item 1.00
+
+2025-07-24  Robin Barker
+
+Fix README, add POD, add standard options
+
+Reorganise tests to fix 'subroutine redefinded'
+
+Add file suffixes .md or .pl
+
+checkindex: remove --full, redo --tags, fix 'see'
+
+=back
+
 =head1 AUTHOR
 
 Robin Barker r.m.barker@btinternet.com

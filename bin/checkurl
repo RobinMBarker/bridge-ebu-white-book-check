@@ -2,7 +2,7 @@
 use strict;
 use warnings;
 
-our $VERSION = '0.10';
+our $VERSION = '1.00';
 
 $ENV{PATH} .= 'C:\Program Files (x86)\PDFtk Server\bin;';
 
