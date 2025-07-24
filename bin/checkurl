@@ -2,7 +2,7 @@
 use strict;
 use warnings;
 
-our $VERSION = 0.10;
+our $VERSION = '0.10';
 
 $ENV{PATH} .= 'C:\Program Files (x86)\PDFtk Server\bin;';
 
@@ -23,7 +23,7 @@ sub main {
         ) or die;
 
     pod2usage(1) if $help;
-    warn "$0 version $VERSION\n" if $version;
+    warn "$0: version $VERSION\n\n" if $version;
 
     if ( $out ) {
         $all++;
