@@ -1,6 +1,6 @@
 Makefile.PL
 MANIFEST
-README
+README.md
 t/WB.t
 t/Apps.t
 t/Longest.t
