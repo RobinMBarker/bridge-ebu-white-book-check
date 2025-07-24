@@ -5,14 +5,15 @@ structure/layout for the EBU White Book PDF (white-book.pdf)
 and other PDF files.
 
 The package provides 
-*    checkurl script 
-*    wb command: with subcommands
- -       checkacro
- -       checkdots
- -       checkindex
- -       checklaws (deprecated)
- -       checkseq
- -       nonascii
+
+* checkurl script 
+* wb command: with subcommands
+    - checkacro
+    - checkdots
+    - checkindex
+    - checklaws (deprecated)
+    - checkseq
+    - nonascii
 
 ## INSTALLATION
 
