@@ -53,7 +53,7 @@ This git respository has notes.  They can fetched:
 
 Or can clone with:
 
-    git clone --mirrpr
+    git clone --mirror
 
 ## COPYRIGHT AND LICENCE
 
