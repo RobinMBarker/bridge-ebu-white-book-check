@@ -43,6 +43,14 @@ checklaws was superceeded by checkseq in 2013.
 checklaws --prefix relates to layout which only existed in 2013,
 and the --prefix option does not result in anything useful.
 
+## REPOSITORY
+
+### git notes
+
+This git respository has notes.  They can fetched:
+
+    git fetch origin {refs/notes/*:refs/notes/*
+
 ## COPYRIGHT AND LICENCE
 
 Copyright (C) 2013, 2025 by Robin Barker
