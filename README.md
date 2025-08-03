@@ -49,7 +49,7 @@ and the --prefix option does not result in anything useful.
 
 This git respository has notes.  They can fetched:
 
-    git fetch origin {refs/notes/*:refs/notes/*
+    git fetch origin refs/notes/*:refs/notes/*
 
 ## COPYRIGHT AND LICENCE
 
