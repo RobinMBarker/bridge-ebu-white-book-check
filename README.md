@@ -51,6 +51,10 @@ This git respository has notes.  They can fetched:
 
     git fetch origin refs/notes/*:refs/notes/*
 
+Or can clone with:
+
+    git clone --mirrpr
+
 ## COPYRIGHT AND LICENCE
 
 Copyright (C) 2013, 2025 by Robin Barker
