@@ -6,4 +6,6 @@ MYMETA.*
 META.*
 blib/
 WB-*/
+*.pdf
+*.txt
 /script/wb-*

@@ -4,7 +4,7 @@ use 5.008;
 use strict;
 use warnings;
 
-our $VERSION = '1.00';  
+our $VERSION = '1.010';  
 
 sub run {
     my $cmd = shift(@ARGV);
@@ -138,7 +138,7 @@ Test wb subcommands, and fix test data
 
 Ignore footer in checkseq
 
-=item 1.00
+=item 1.000
 
 2025-07-24  Robin Barker
 
@@ -149,6 +149,13 @@ Reorganise tests to fix 'subroutine redefinded'
 Add file suffixes .md or .pl
 
 checkindex: remove --full, redo --tags, fix 'see'
+
+=item 1.010
+
+2026-07-23  Robin Barker
+
+checkseq: allow for hyphen/dash 
+between date and DRAFT/FINAL in footer
 
 =back
 

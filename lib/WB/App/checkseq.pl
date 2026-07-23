@@ -38,6 +38,7 @@ my @prev;
 while (<>) {
     last if /^INDEX\s*\z/;
     next if m{^\d{1,2} \s+ \S+ \s+ \d{4} 
+                (\s+ \p{Pd} )?
                 (\s+ (DRAFT | FINAL))* 
                 \s+ \d+ \s*\z}msx;      # ignore date in footer
     if (/^((\d+)(\.[A-Z\d]+)*)\s+([A-Z\x{2018}\x{201c}].*\S)\s*\z/) {

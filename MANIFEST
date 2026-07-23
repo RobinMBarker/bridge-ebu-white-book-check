@@ -7,10 +7,12 @@ t/Longest.t
 t/checkurl.t
 t/checklaws.t 
 t/checkseq.t
+t/checkseq-draft.t
 t/pod.t
 t/data/blue-book.pdf
 t/data/white-book.pdf
 t/data/white-book.txt
+t/data/white-book-draft.txt
 lib/WB.pm
 lib/WB/PDF.pm
 lib/WB/Longest/Array.pm
