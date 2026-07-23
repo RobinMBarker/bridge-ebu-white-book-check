@@ -19,7 +19,10 @@ diag $INC{checkurl};
 
 my $warning = qr{
     \A (    http s? : // \S+ \s+ 
-            (repeated | 404 \s+ Not \s+ Found)
+            ( repeated 
+            | 404 \s+ Not \s+ Found 
+            | 403 \s+ Forbidden
+            )
             \s+
        )+
     \z 

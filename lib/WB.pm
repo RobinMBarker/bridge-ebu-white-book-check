@@ -157,6 +157,8 @@ checkindex: remove --full, redo --tags, fix 'see'
 checkseq: allow for hyphen/dash 
 between date and DRAFT/FINAL in footer
 
+checkurl: allow '403 Forbidden' in tests
+
 =back
 
 =head1 AUTHOR
